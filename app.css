@@ -1,0 +1,19 @@
+/* ===== MELUNE · APP ADDITIONS (shell glue) ===== */
+.vw.na{animation:none}
+[data-h1]:focus,#main:focus{outline:none}
+.bar-m .art{width:44px}
+.tr.dragging{opacity:.45}
+.tr[draggable=true]{cursor:grab}
+@media (max-width:1179px){.side-pl,.side-sec{display:none}}
+button[disabled]{cursor:not-allowed}
+/* lyric box: padding counts toward the flex item's minimum size, so keep it modest */
+.ly.full{padding:14vh 0}
+/* text blocks need display:block for ellipsis, and flex children need min-width:0 to shrink */
+.txt>.t1,.txt>.t2,.sc-hit .t1,.sc-hit .t2{display:block;min-width:0}
+.sc-hit>span{min-width:0}
+/* keep toasts clear of the full-screen player's controls */
+.np-open #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 205px)}
+.flat.pad .t2{white-space:normal}
+
+/* unavailable tracks stay visible and explained, but cannot be started */
+.tr.na .tr-main{opacity:.55}

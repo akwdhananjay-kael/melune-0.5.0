@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: node build.mjs
+      - name: Browser tests
+        run: |
+          npm i -g playwright
+          npx playwright install --with-deps chromium
+          node tests/browser/run-all.mjs
+      - name: Docker image builds
+        run: docker build -t melune .

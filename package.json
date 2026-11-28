@@ -1,0 +1,14 @@
+{
+  "name": "melune",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Melune: independent, open-source music app for Android and the web. No AI features.",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node --no-warnings server/index.js",
+    "test": "node --no-warnings --test --test-timeout=30000 tests/*.test.cjs",
+    "test:browser": "node build.mjs && node tests/browser/run-all.mjs",
+    "backup": "node --no-warnings server/backup.js"
+  }
+}

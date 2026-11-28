@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="mc mc-suzzi" viewBox="0 0 120 120" role="img" aria-label="Suzzi, a cat in a watermelon hood" focusable="false">
+<defs>
+ <radialGradient id="sg2" cx=".32" cy=".24" r=".95"><stop offset="0" stop-color="#7fe08a"/><stop offset=".5" stop-color="#2fa65a"/><stop offset="1" stop-color="#15683a"/></radialGradient>
+ <radialGradient id="sw2" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="#f4ffe0"/><stop offset="1" stop-color="#cfe9a8"/></radialGradient>
+ <radialGradient id="sp2" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".55" stop-color="#f2506b"/><stop offset="1" stop-color="#c42a4c"/></radialGradient>
+ <radialGradient id="sf2" cx=".36" cy=".26" r=".95"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#ffe6c9"/><stop offset="1" stop-color="#e8b88f"/></radialGradient>
+ <radialGradient id="se2" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#ffc2cf"/><stop offset="1" stop-color="#f08aa3"/></radialGradient>
+ <radialGradient id="si2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#4a3326"/><stop offset="1" stop-color="#1a110c"/></radialGradient>
+ <filter id="ss2" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+</defs>
+<ellipse cx="60" cy="109" rx="30" ry="5" fill="#000" opacity=".35" filter="url(#ss2)"/>
+<g class="mc-float"><g class="mc-tilt">
+ <!-- hood: rind, pale rind edge, flesh -->
+ <circle cx="60" cy="63" r="50" fill="url(#sg2)"/>
+ <path d="M60 13 L60 24 M26 28 L32 36 M94 28 L88 36 M12 56 L22 58 M108 56 L98 58" stroke="#0f5a30" stroke-opacity=".55" stroke-width="3.2" stroke-linecap="round"/>
+ <circle cx="60" cy="63" r="43.5" fill="url(#sw2)"/>
+ <circle cx="60" cy="63" r="40" fill="url(#sp2)"/>
+ <!-- seeds -->
+ <g fill="url(#si2)"><path d="M24 50 q3 -7 6 0 q-3 6 -6 0z" transform="rotate(-25 27 50)"/><path d="M96 50 q3 -7 6 0 q-3 6 -6 0z" transform="rotate(25 99 50)"/><path d="M19 70 q3 -7 6 0 q-3 6 -6 0z" transform="rotate(-8 22 70)"/><path d="M101 70 q3 -7 6 0 q-3 6 -6 0z" transform="rotate(8 104 70)"/><path d="M34 90 q3 -7 6 0 q-3 6 -6 0z" transform="rotate(35 37 90)"/><path d="M80 90 q3 -7 6 0 q-3 6 -6 0z" transform="rotate(-35 83 90)"/><path d="M57 98 q3 -7 6 0 q-3 6 -6 0z" transform="rotate(180 60 98)"/></g>
+ <g fill="#fff" opacity=".55"><ellipse cx="26.5" cy="49" rx=".9" ry="1.6" transform="rotate(-25 26.5 49)"/><ellipse cx="97.5" cy="49" rx=".9" ry="1.6" transform="rotate(25 97.5 49)"/><ellipse cx="21.5" cy="69" rx=".9" ry="1.6"/><ellipse cx="102.5" cy="69" rx=".9" ry="1.6"/></g>
+ <!-- ears through the hood -->
+ <path d="M31 46 C24 27 29 12 37 10 C45 11 54 20 57 30 Z" fill="url(#sf2)"/>
+ <path d="M89 46 C96 27 91 12 83 10 C75 11 66 20 63 30 Z" fill="url(#sf2)"/>
+ <path d="M34 40 C30 28 33 19 37 17 C42 19 47 24 50 30 Z" fill="url(#se2)"/>
+ <path d="M86 40 C90 28 87 19 83 17 C78 19 73 24 70 30 Z" fill="url(#se2)"/>
+ <g class="mc-face">
+  <ellipse cx="60" cy="66" rx="31" ry="28" fill="url(#sf2)"/>
+  <path d="M33 66 C33 48 44 40 60 40 C76 40 87 48 87 66" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  <!-- big playful eyes -->
+  <g class="mc-eyes"><ellipse cx="47" cy="63" rx="6.4" ry="7.6" fill="url(#si2)"/><ellipse cx="73" cy="63" rx="6.4" ry="7.6" fill="url(#si2)"/>
+  <circle cx="44.8" cy="60" r="2.5" fill="#fff"/><circle cx="70.8" cy="60" r="2.5" fill="#fff"/><circle cx="49.6" cy="66.4" r="1.2" fill="#fff" opacity=".85"/><circle cx="75.6" cy="66.4" r="1.2" fill="#fff" opacity=".85"/></g>
+  <ellipse cx="38" cy="75" rx="5.6" ry="3.5" fill="#ff7f9c" opacity=".5"/><ellipse cx="82" cy="75" rx="5.6" ry="3.5" fill="#ff7f9c" opacity=".5"/>
+  <path d="M56.8 72 Q60 76 63.2 72 Q60 70 56.8 72 Z" fill="#e0627f"/>
+  <path d="M60 75 Q60 80 55 80.6 M60 75 Q60 80 65 80.6" fill="none" stroke="#7a4a3a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M58.2 80.6 Q60 86.5 62.6 80.8 Z" fill="#ff7f9c"/>
+  <path d="M39 72 L27 69 M39 76 L28 78 M81 72 L93 69 M81 76 L92 78" stroke="#fff" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
+ </g>
+</g></g></svg>

@@ -1,0 +1,26 @@
+# docker compose up -d
+# The port is published on 127.0.0.1 only: put a TLS reverse proxy in front (docs/SELF-HOSTING.md).
+services:
+  melune:
+    build: .
+    image: melune:local
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      MELUNE_DB_PATH: /data/melune.db
+      MELUNE_STATIC_DIR: /app/web
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - melune-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  melune-data:

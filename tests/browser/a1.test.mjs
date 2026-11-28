@@ -1,0 +1,63 @@
+import {chromium,DIST,ROOT} from './pw.mjs';
+import {execSync,spawn} from 'node:child_process';
+import fs from 'node:fs';import path from 'node:path';
+const TMP=(await import('node:os')).tmpdir();const SP=path.dirname(new URL(import.meta.url).pathname);
+const srv=spawn('python3',['-m','http.server','8765','-d',DIST],{stdio:'ignore'});
+await new Promise(r=>setTimeout(r,800));
+const files=[];(function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):files.push(p)}})(path.join(SP,'audio'));
+const br=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+const ctx=await br.newContext({viewport:{width:1280,height:800}});
+const page=await ctx.newPage();
+const errs=[];page.on('pageerror',e=>errs.push('PAGEERR '+e.message));page.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text())});
+let pass=0,fail=0;const ok=(c,m)=>{c?pass++:(fail++,console.log('FAIL',m));if(c)console.log('ok  ',m)};
+await page.goto('http://localhost:8765/index.html');await page.waitForSelector('#main *');
+ok(await page.evaluate(()=>Store.persistent),'IndexedDB available');
+// import
+await page.setInputFiles('#file-in',files.filter(f=>!f.endsWith('.png')));
+await page.waitForFunction(()=>LOCAL.length>=6&&!S.imp,null,{timeout:30000});
+const loc=await page.evaluate(()=>LOCAL.map(t=>({n:t.n,artist:t.artist,album:t.album,dur:t.dur,fmt:t.fmt,art:!!t.art})));
+console.log(JSON.stringify(loc));
+ok(loc.length===6,'6 audio files imported, txt skipped (got '+loc.length+')');
+ok(loc.every(t=>t.dur>=8),'durations read');
+// play first local via Player
+await page.evaluate(()=>Player.playList(LOCAL.map(t=>t.id),0,'Local music'));
+await page.waitForFunction(()=>Engine.el&&Engine.el.currentTime>1,null,{timeout:8000}).catch(()=>{});
+const st=await page.evaluate(()=>({on:S.play.on,ct:Engine.el.currentTime,mode:Engine.mode,pos:S.play.pos,hist:S.history.length,paused:Engine.el.paused}));
+console.log(st);
+ok(st.on&&!st.paused&&st.ct>1,'real audio is playing and advancing');
+await page.evaluate(()=>Player.setOn(false));await page.waitForTimeout(200);
+ok(await page.evaluate(()=>Engine.el.paused&&!S.play.on),'pause');
+await page.evaluate(()=>Player.seek(5));await page.waitForTimeout(200);
+ok(await page.evaluate(()=>Math.abs(Engine.el.currentTime-5)<.5),'seek');
+await page.evaluate(()=>Player.setOn(true));await page.waitForTimeout(1500);
+ok(await page.evaluate(()=>Engine.el.currentTime>5.8&&!Engine.el.paused),'resume from seek position');
+const id1=await page.evaluate(()=>curId());
+await page.evaluate(()=>Player.next());await page.waitForTimeout(1200);
+ok(await page.evaluate(id=>curId()!==id&&!Engine.el.paused&&Engine.loadedId===curId(),id1),'next loads next file');
+await page.evaluate(()=>Player.prev());await page.waitForTimeout(900);
+ok(await page.evaluate(id=>curId()===id,id1),'previous returns');
+// listening events: seeking should not count
+const h=await page.evaluate(()=>S.history.slice(0,3).map(x=>({ms:x.ms,done:x.done})));console.log(h);
+// persistence
+await page.evaluate(()=>{Player.setOn(false);Player.seek(7);return Persist.flush()});
+await page.waitForTimeout(300);
+const before=await page.evaluate(()=>({q:S.q.list.slice(),i:S.q.i,pos:S.play.pos,n:LOCAL.length,h:S.history.length}));
+await page.reload();await page.waitForSelector('#main *');await page.waitForTimeout(500);
+const after=await page.evaluate(()=>({q:S.q.list.slice(),i:S.q.i,pos:S.play.pos,n:LOCAL.length,h:S.history.length,on:S.play.on,art:LOCAL.filter(t=>t.artKey).length}));
+console.log(before,after);
+ok(after.n===6,'local library survives reload');
+ok(JSON.stringify(after.q)===JSON.stringify(before.q)&&after.i===before.i,'queue restored');
+ok(Math.abs(after.pos-before.pos)<1&&!after.on,'position restored, paused');
+ok(after.h===before.h,'history restored');
+await page.evaluate(()=>Player.setOn(true));await page.waitForTimeout(1500);
+ok(await page.evaluate(()=>Engine.el.currentTime>7&&!Engine.el.paused),'resume after reload plays from saved position');
+// UI screens
+await page.evaluate(()=>go('library'));await page.evaluate(()=>{S.libTab='local';render()});await page.waitForTimeout(200);
+ok((await page.locator('#libc .tr').count())===6,'library local tab lists 6 rows');
+await page.screenshot({path:TMP+'/a1-lib.png'});
+await page.evaluate(()=>{S.localView='albums';render()});
+ok((await page.locator('#libc .sc').count())>=2,'albums grid');
+console.log('errors:',errs);
+ok(errs.length===0,'no console errors');
+console.log(pass+' passed, '+fail+' failed');
+await br.close();srv.kill();

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="mc mc-riri" viewBox="-8 0 136 120" role="img" aria-label="Riri, a cat wearing headphones" focusable="false">
+<defs>
+ <radialGradient id="rf1" cx=".34" cy=".26" r=".95"><stop offset="0" stop-color="#eef2fb"/><stop offset=".45" stop-color="#b9c6de"/><stop offset="1" stop-color="#6c7fa6"/></radialGradient>
+ <radialGradient id="rm1" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f4"/></radialGradient>
+ <radialGradient id="re1" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#ffb8cc"/><stop offset="1" stop-color="#e57f9f"/></radialGradient>
+ <radialGradient id="rc1" cx=".32" cy=".25" r=".95"><stop offset="0" stop-color="#46598c"/><stop offset=".55" stop-color="#1a2549"/><stop offset="1" stop-color="#0a0f22"/></radialGradient>
+ <linearGradient id="rb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d82"/><stop offset="1" stop-color="#101834"/></linearGradient>
+ <linearGradient id="rr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf3ee"/><stop offset="1" stop-color="#1fb6b3"/></linearGradient>
+ <filter id="rs1" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+</defs>
+<ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".35" filter="url(#rs1)"/>
+<g class="mc-bob">
+ <g class="mc-head">
+  <!-- ears (behind the band) -->
+  <path d="M26 58 C17 36 20 15 28 11 C36 10 48 20 53 31 Z" fill="url(#rf1)"/>
+  <path d="M94 58 C103 36 100 15 92 11 C84 10 72 20 67 31 Z" fill="url(#rf1)"/>
+  <path d="M29 47 C24 33 25 21 29 18 C34 19 41 25 45 32 Z" fill="url(#re1)"/>
+  <path d="M91 47 C96 33 95 21 91 18 C86 19 79 25 75 32 Z" fill="url(#re1)"/>
+  <!-- head -->
+  <ellipse cx="60" cy="68" rx="41" ry="35" fill="url(#rf1)"/>
+  <path d="M23 70 C22 50 36 36 60 36 C84 36 98 50 97 70" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="60" cy="80" rx="19" ry="14" fill="url(#rm1)"/>
+  <!-- forehead stripes -->
+  <path d="M60 36 L60 45 M52 37.5 L54 45 M68 37.5 L66 45" stroke="#7184ab" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- face: relaxed happy closed eyes, small smile, blush -->
+  <path d="M36 66 Q42 58 48 66" fill="none" stroke="#25304f" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M72 66 Q78 58 84 66" fill="none" stroke="#25304f" stroke-width="3.4" stroke-linecap="round"/>
+  <ellipse cx="33" cy="77" rx="6.5" ry="4" fill="#ff8fb0" opacity=".5"/><ellipse cx="87" cy="77" rx="6.5" ry="4" fill="#ff8fb0" opacity=".5"/>
+  <path d="M55.5 74 Q60 79 64.5 74 Q60 71.5 55.5 74 Z" fill="#e0627f"/>
+  <path d="M60 78 Q60 84 54 85 M60 78 Q60 84 66 85" fill="none" stroke="#3a4468" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M40 80 L24 77 M40 84 L25 86 M80 80 L96 77 M80 84 L95 86" stroke="#fff" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/>
+  <!-- headphones -->
+  <path d="M19 68 C14 6 106 6 101 68" fill="none" stroke="url(#rb1)" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M21 62 C20 14 100 14 99 62" fill="none" stroke="#7cf3ee" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
+  <g class="mc-cup-l"><ellipse cx="17" cy="72" rx="10.5" ry="15" fill="url(#rc1)"/><ellipse cx="17" cy="72" rx="6.2" ry="10.2" fill="none" stroke="url(#rr1)" stroke-width="2.4"/><ellipse cx="13.2" cy="64" rx="3" ry="4.4" fill="#fff" opacity=".28"/></g>
+  <g class="mc-cup-r"><ellipse cx="103" cy="72" rx="10.5" ry="15" fill="url(#rc1)"/><ellipse cx="103" cy="72" rx="6.2" ry="10.2" fill="none" stroke="url(#rr1)" stroke-width="2.4"/><ellipse cx="99.2" cy="64" rx="3" ry="4.4" fill="#fff" opacity=".28"/></g>
+ </g>
+ <!-- sound waves -->
+ <g class="mc-waves" fill="none" stroke="#7cf3ee" stroke-linecap="round">
+  <path class="w1" d="M2 62 Q-1 72 2 82" stroke-width="2.4"/><path class="w2" d="M-3 56 Q-8 72 -3 88" stroke-width="2"/>
+  <path class="w1" d="M118 62 Q121 72 118 82" stroke-width="2.4"/><path class="w2" d="M123 56 Q128 72 123 88" stroke-width="2"/>
+  <g class="n"><ellipse cx="104.5" cy="23" rx="3.4" ry="2.6" transform="rotate(-20 104.5 23)" fill="#7cf3ee" stroke="none"/><path d="M107.4 22 V9.5 q5 .6 6 6.5" stroke-width="2"/></g>
+ </g>
+</g></svg>
